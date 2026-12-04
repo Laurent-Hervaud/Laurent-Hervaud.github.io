@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Laurent Hervaud — Data Engineering, DataOps et technologies.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Laurent Hervaud — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2d; --panel2: #17223a;
+      --text: #edf2ff; --muted: #a7b3ca; --accent: #73e0c1;
+      --line: rgba(255,255,255,.10); --shadow: 0 22px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at 85% 5%, #1b3850 0, transparent 35%),
+                  radial-gradient(ellipse at 0% 85%, #182b43 0, transparent 35%), var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { padding: 26px 0 16px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    .brand span { color:var(--accent); }
+    .availability { color:var(--muted); font-size:.86rem; }
+    .hero { padding: 72px 0 48px; display:grid; grid-template-columns: 1.5fr .8fr; gap:36px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.8rem, 7vw, 5.5rem); line-height:.98; letter-spacing:-.06em; margin:16px 0 22px; }
+    h1 span { color:var(--accent); }
+    .intro { color:var(--muted); max-width:650px; font-size:1.13rem; }
+    .hero-card, .content-card { background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); }
+    .hero-card { padding:26px; }
+    .hero-card .big { font-size:2.5rem; font-weight:800; color:var(--accent); line-height:1; }
+    .hero-card p { color:var(--muted); margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+    .chip { border:1px solid var(--line); color:#dce7f8; padding:7px 12px; border-radius:999px; font-size:.86rem; background:rgba(255,255,255,.035); }
+    nav { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line); padding:10px 0 16px; }
+    nav button { cursor:pointer; border:1px solid transparent; background:transparent; color:var(--muted); padding:11px 16px; border-radius:12px; font:inherit; font-weight:650; }
+    nav button:hover, nav button[aria-selected="true"] { color:var(--text); background:var(--panel2); border-color:var(--line); }
+    main { padding:28px 0 72px; }
+    .tab-panel { display:none; animation:appear .25s ease; }
+    .tab-panel.active { display:block; }
+    @keyframes appear { from { opacity:0; transform:translateY(6px); } to {opacity:1; transform:none;} }
+    h2 { font-size:clamp(1.7rem, 4vw, 2.4rem); letter-spacing:-.04em; margin:0 0 12px; }
+    h3 { margin:0 0 8px; font-size:1.12rem; }
+    .lead { color:var(--muted); margin:0 0 24px; max-width:720px; }
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+    .content-card { padding:23px; }
+    .content-card p, .content-card li { color:var(--muted); }
+    .content-card p:last-child { margin-bottom:0; }
+    .tagline { color:var(--accent); font-size:.82rem; font-weight:750; text-transform:uppercase; letter-spacing:.1em; }
+    .timeline { border-left:1px solid var(--line); margin:24px 0 0 8px; padding-left:24px; }
+    .timeline article { position:relative; padding:0 0 25px; }
+    .timeline article:before { content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--accent); left:-29px; top:8px; box-shadow:0 0 0 5px rgba(115,224,193,.12); }
+    .note { border-left:3px solid var(--accent); background:rgba(115,224,193,.07); padding:13px 16px; border-radius:0 12px 12px 0; color:var(--muted); font-size:.92rem; margin-top:22px; }
+    .contact-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .button { display:inline-block; padding:11px 16px; border-radius:12px; background:var(--accent); color:#092019; font-weight:800; }
+    .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+    footer { border-top:1px solid var(--line); padding:22px 0 36px; color:var(--muted); font-size:.88rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; padding-top:48px; } .grid { grid-template-columns:1fr; } header { align-items:flex-start; flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">LH<span>.</span> / PORTFOLIO</div>
+      <div class="availability">Portfolio personnel · France</div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div>
+        <div class="eyebrow">Data · Engineering · Operations</div>
+        <h1 id="main-title">Laurent<br><span>Hervaud.</span></h1>
+        <p class="intro">
+          J'aime concevoir des plateformes data fiables, industrialiser les traitements
+          et rapprocher les enjeux techniques des besoins des équipes.
+        </p>
+        <div class="chips">
+          <span class="chip">Data Engineering</span><span class="chip">DataOps</span>
+          <span class="chip">Cloud &amp; CI/CD</span><span class="chip">Observabilité</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="big">01</div>
+        <h3>Construire. Fiabiliser. Améliorer.</h3>
+        <p>Un espace pour présenter mon approche, mes sujets techniques et les projets auxquels je contribue.</p>
+      </aside>
+    </section>
+
+    <nav role="tablist" aria-label="Navigation du portfolio">
+      <button role="tab" id="tab-home" aria-controls="home" aria-selected="true">Accueil</button>
+      <button role="tab" id="tab-expertise" aria-controls="expertise" aria-selected="false" tabindex="-1">Expertises</button>
+      <button role="tab" id="tab-work" aria-controls="work" aria-selected="false" tabindex="-1">Parcours &amp; projets</button>
+      <button role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
+    </nav>
+
+    <main>
+      <section id="home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-home">
+        <h2>Bienvenue sur mon portfolio</h2>
+        <p class="lead">Un aperçu de mes centres d'intérêt professionnels et de ma manière d'aborder les projets techniques.</p>
+        <div class="grid">
+          <article class="content-card">
+            <div class="tagline">Ma démarche</div>
+            <h3>La technique au service du produit</h3>
+            <p>Privilégier des systèmes simples à exploiter, automatisés et observables, avec une attention particulière portée à la qualité et à la fiabilité.</p>
+          </article>
+          <article class="content-card">
+            <div class="tagline">Mes sujets</div>
+            <h3>Des données aux plateformes</h3>
+            <p>Architecture data, orchestration, industrialisation, cloud, intégration continue et accompagnement des équipes data.</p>
+          </article>
+        </div>
+        <div class="note">Cette première version est une base éditoriale. Les éléments de présentation sont à valider et à personnaliser avant publication.</div>
+      </section>
+
+      <section id="expertise" class="tab-panel" role="tabpanel" aria-labelledby="tab-expertise">
+        <h2>Expertises &amp; centres d'intérêt</h2>
+        <p class="lead">Quelques domaines à détailler avec tes outils, ton niveau de maîtrise et des exemples concrets.</p>
+        <div class="grid">
+          <article class="content-card"><div class="tagline">01 / Data</div><h3>Data Engineering</h3><p>Conception de pipelines, ingestion, transformation et mise à disposition de données fiables.</p></article>
+          <article class="content-card"><div class="tagline">02 / Operations</div><h3>DataOps &amp; automatisation</h3><p>Industrialisation des traitements, CI/CD, qualité logicielle et automatisation des déploiements.</p></article>
+          <article class="content-card"><div class="tagline">03 / Platform</div><h3>Cloud &amp; infrastructure</h3><p>Environnements techniques reproductibles, exploitation et collaboration avec les équipes plateforme.</p></article>
+          <article class="content-card"><div class="tagline">04 / Reliability</div><h3>Observabilité</h3><p>Suivi des applications et des pipelines, détection des anomalies et amélioration continue.</p></article>
+        </div>
+      </section>
+
+      <section id="work" class="tab-panel" role="tabpanel" aria-labelledby="tab-work">
+        <h2>Parcours &amp; projets</h2>
+        <p class="lead">Une sélection de jalons et de réalisations à compléter avec tes expériences réelles.</p>
+        <div class="timeline">
+          <article>
+            <div class="tagline">Expérience professionnelle · À compléter</div>
+            <h3>Data Engineering / DataOps</h3>
+            <p>Présenter ici ton poste actuel, ton équipe, ton périmètre, les technologies utilisées et surtout les résultats obtenus.</p>
+          </article>
+          <article>
+            <div class="tagline">Contribution technique publique · 2017</div>
+            <h3>Apache StormCrawler</h3>
+            <p>Une trace publique sous le pseudonyme <code>Laurent-Hervaud</code> évoque un échange technique sur la gestion d'erreurs HTTP et les comportements de récupération du crawler.</p>
+            <p><a href="https://github.com/apache/stormcrawler/issues/405" target="_blank" rel="noopener noreferrer">Voir la discussion GitHub ↗</a></p>
+          </article>
+          <article>
+            <div class="tagline">Projets personnels · À compléter</div>
+            <h3>Ce que je construis</h3>
+            <p>Ajouter ici deux ou trois projets : contexte, problème, solution, stack technique et bénéfice mesurable.</p>
+          </article>
+        </div>
+        <div class="note">La mention GitHub ci-dessus est une piste issue d'une recherche publique ; vérifie qu'il s'agit bien de ta contribution avant de conserver ce passage.</div>
+      </section>
+
+      <section id="contact" class="tab-panel" role="tabpanel" aria-labelledby="tab-contact">
+        <h2>Entrons en contact</h2>
+        <p class="lead">Pour échanger autour de la data, de l'ingénierie logicielle ou d'une opportunité de collaboration.</p>
+        <div class="content-card">
+          <h3>Me retrouver en ligne</h3>
+          <p>Ajoute ici les liens que tu souhaites rendre publics : profil LinkedIn, GitHub, adresse e-mail professionnelle ou autres.</p>
+          <div class="contact-links">
+            <!-- Remplace les # par tes véritables liens publics. -->
+            <a class="button" href="#" aria-label="Ajouter ton profil LinkedIn">LinkedIn — à renseigner</a>
+            <a class="button secondary" href="#" aria-label="Ajouter ton profil GitHub">GitHub — à renseigner</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Laurent Hervaud</span>
+      <span>Site statique · HTML / CSS / JavaScript · GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateTab(tab, moveFocus = false) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === tab.getAttribute('aria-controls'));
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[next], true);
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
